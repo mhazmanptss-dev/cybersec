@@ -1,0 +1,737 @@
+/* ============================================================
+   Cybersecurity Fundamentals Dashboard — style.css
+   Theme: Dark / Neon Green
+   ============================================================ */
+
+/* ---- CSS Variables ---- */
+:root {
+  --bg:        #0d1117;
+  --surface:   #161b22;
+  --surface2:  #1c2230;
+  --border:    #30363d;
+  --text:      #c9d1d9;
+  --text-muted:#8b949e;
+  --accent:    #00ff88;
+  --accent-dim:#00cc6a;
+  --danger:    #ff5555;
+  --warning:   #ffb347;
+  --info:      #4fc3f7;
+  --radius:    6px;
+  --font-body: system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "Cascadia Code", "Fira Code", "Consolas", monospace;
+}
+
+/* ---- Reset ---- */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* ============================================================
+   HEADER
+   ============================================================ */
+.site-header {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 20px 24px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.header-icon {
+  font-size: 28px;
+  line-height: 1;
+}
+
+.header-text h1 {
+  font-family: var(--font-mono);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: 0.5px;
+}
+
+.header-text .semester-badge {
+  display: inline-block;
+  font-size: 11px;
+  font-family: var(--font-mono);
+  color: var(--text-muted);
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 2px 10px;
+  margin-top: 4px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+/* ============================================================
+   NAVIGATION TABS
+   ============================================================ */
+.nav-tabs {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  gap: 0;
+  padding: 0 24px;
+  overflow-x: auto;
+}
+
+.nav-tab {
+  background: none;
+  border: none;
+  border-bottom: 3px solid transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 500;
+  padding: 14px 20px;
+  transition: color 0.15s, border-color 0.15s;
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.nav-tab:hover {
+  color: var(--text);
+}
+
+.nav-tab.active {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+}
+
+.nav-tab .tab-icon { font-size: 16px; }
+
+/* ============================================================
+   MAIN CONTENT AREA
+   ============================================================ */
+.main-content {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 28px 24px;
+}
+
+/* Section visibility — tab switching */
+.section-panel {
+  display: none;
+}
+
+.section-panel.active {
+  display: block;
+}
+
+/* Section heading */
+.section-title {
+  font-family: var(--font-mono);
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--accent);
+  margin-bottom: 20px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* ============================================================
+   CARD
+   ============================================================ */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  margin-bottom: 16px;
+}
+
+.card:hover {
+  border-color: #444d56;
+}
+
+.card-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 8px;
+}
+
+.card-meta {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+/* ============================================================
+   BADGE
+   ============================================================ */
+.badge {
+  display: inline-block;
+  font-size: 11px;
+  font-family: var(--font-mono);
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  padding: 2px 8px;
+  border-radius: 4px;
+  border: 1px solid transparent;
+}
+
+.badge-pdf     { background: #2d1515; color: #ff6b6b; border-color: #5a2020; }
+.badge-video   { background: #1a1a2e; color: #818cf8; border-color: #2d2d5a; }
+.badge-link    { background: #0d2a1f; color: var(--accent); border-color: #1a4d35; }
+.badge-success { background: #0d2a1f; color: var(--accent); border-color: #1a4d35; }
+.badge-warning { background: #2a1f00; color: var(--warning); border-color: #4d3800; }
+.badge-info    { background: #0d1f2a; color: var(--info); border-color: #1a3a4d; }
+
+/* ============================================================
+   BUTTON
+   ============================================================ */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 18px;
+  border-radius: var(--radius);
+  border: 1px solid transparent;
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: #0d1117;
+  border-color: var(--accent);
+}
+.btn-primary:hover { background: var(--accent-dim); border-color: var(--accent-dim); }
+
+.btn-outline {
+  background: transparent;
+  color: var(--accent);
+  border-color: var(--accent);
+}
+.btn-outline:hover { background: rgba(0,255,136,0.08); }
+
+.btn-ghost {
+  background: transparent;
+  color: var(--text-muted);
+  border-color: var(--border);
+}
+.btn-ghost:hover { color: var(--text); border-color: #444d56; }
+
+/* ============================================================
+   PROGRESS BAR
+   ============================================================ */
+.progress-track {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  height: 10px;
+  overflow: hidden;
+  margin: 8px 0;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent-dim), var(--accent));
+  border-radius: 20px;
+  transition: width 0.3s ease;
+  width: 0%;
+}
+
+.progress-label {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--text-muted);
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 4px;
+}
+
+.progress-label .progress-pct {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+/* ============================================================
+   TOPIC PROGRESS TRACKER
+   ============================================================ */
+
+/* Wrap checkbox + body + badge in a flex row */
+.topic-card {
+  cursor: pointer;
+  display: block;
+  transition: border-color 0.15s, opacity 0.2s;
+}
+
+.topic-card-inner {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.topic-checkbox {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 18px;
+  height: 18px;
+  min-width: 18px;
+  border: 2px solid var(--border);
+  border-radius: 4px;
+  cursor: pointer;
+  margin-top: 2px;
+  background: var(--surface2);
+  position: relative;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.topic-checkbox:checked {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.topic-checkbox:checked::after {
+  content: '';
+  position: absolute;
+  left: 4px;
+  top: 1px;
+  width: 5px;
+  height: 9px;
+  border: 2px solid #0d1117;
+  border-top: none;
+  border-left: none;
+  transform: rotate(45deg);
+}
+
+.topic-card-body {
+  flex: 1;
+}
+
+/* Badge hidden by default, shown when done */
+.topic-done-badge {
+  display: none;
+  align-self: center;
+  white-space: nowrap;
+}
+
+/* ── Completed state ── */
+.topic-card--done {
+  border-color: var(--accent-dim);
+  opacity: 0.75;
+}
+
+.topic-card--done .card-title {
+  text-decoration: line-through;
+  color: var(--text-muted);
+}
+
+.topic-card--done .topic-done-badge {
+  display: inline-block;
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 640px) {
+  .site-header { padding: 16px; }
+  .header-text h1 { font-size: 16px; }
+  .main-content { padding: 20px 16px; }
+  .nav-tabs { padding: 0 8px; }
+  .nav-tab { padding: 12px 14px; font-size: 13px; }
+}
+
+/* ============================================================
+   QUIZ MCQ
+   ============================================================ */
+
+/* Question number chip */
+.quiz-q-num {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  color: #0d1117;
+  background: var(--accent);
+  border-radius: 4px;
+  padding: 1px 7px;
+  margin-right: 6px;
+  vertical-align: middle;
+}
+
+.quiz-question-text {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--text);
+  margin-bottom: 14px;
+  line-height: 1.55;
+}
+
+/* Options list */
+.quiz-options {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.quiz-option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.quiz-option input[type="radio"] {
+  accent-color: var(--accent);
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.quiz-option label {
+  cursor: pointer;
+  font-size: 14px;
+  color: var(--text);
+  flex: 1;
+}
+
+/* Hover — only when not yet submitted */
+.quiz-option:hover:not(.quiz-option--correct):not(.quiz-option--wrong) {
+  border-color: #444d56;
+  background: var(--surface2);
+}
+
+/* Selected (pre-submit) */
+.quiz-option--selected {
+  border-color: var(--info);
+  background: rgba(79, 195, 247, 0.07);
+}
+
+/* Post-submit: correct answer */
+.quiz-option--correct {
+  border-color: var(--accent);
+  background: rgba(0, 255, 136, 0.08);
+}
+
+.quiz-option--correct label {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+/* Post-submit: wrong chosen answer */
+.quiz-option--wrong {
+  border-color: var(--danger);
+  background: rgba(255, 85, 85, 0.08);
+}
+
+.quiz-option--wrong label {
+  color: var(--danger);
+  font-weight: 600;
+}
+
+/* Disabled radio appearance after submit */
+.quiz-option input[type="radio"]:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.quiz-option input[type="radio"]:disabled + label {
+  cursor: default;
+}
+
+/* Warning banner */
+.quiz-warning {
+  font-size: 13px;
+  color: var(--warning);
+  background: rgba(255, 179, 71, 0.08);
+  border: 1px solid rgba(255, 179, 71, 0.3);
+  border-radius: var(--radius);
+  padding: 10px 14px;
+  margin-bottom: 14px;
+}
+
+/* Submit button row */
+#quiz-submit {
+  margin-bottom: 24px;
+}
+
+/* Result panel */
+.quiz-result {
+  background: var(--surface);
+  border: 1px solid var(--accent-dim);
+  border-radius: var(--radius);
+  padding: 24px;
+  margin-top: 8px;
+  text-align: center;
+}
+
+.quiz-result-score {
+  font-family: var(--font-mono);
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--accent);
+  margin-bottom: 8px;
+}
+
+.quiz-result-msg {
+  font-size: 18px;
+  color: var(--text);
+  margin-bottom: 20px;
+}
+
+/* ============================================================
+   RESOURCE LIBRARY
+   ============================================================ */
+
+/* Filter bar */
+.resource-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+.resource-filter-btn {
+  background: transparent;
+  color: var(--text-muted);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 6px 14px;
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
+}
+
+.resource-filter-btn:hover {
+  color: var(--text);
+  border-color: #444d56;
+}
+
+.resource-filter-btn.active {
+  background: rgba(0, 255, 136, 0.12);
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+/* Resource grid */
+.resource-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 16px;
+}
+
+/* Resource card */
+.resource-card {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.resource-card:hover {
+  border-color: var(--accent);
+  background: var(--surface2);
+  text-decoration: none;
+}
+
+.resource-card-header {
+  margin-bottom: 10px;
+}
+
+.resource-card-title {
+  margin-bottom: 6px;
+  color: var(--text);
+  line-height: 1.4;
+}
+
+.resource-card:hover .resource-card-title {
+  color: var(--accent);
+}
+
+@media (max-width: 640px) {
+  .resource-grid {
+    grid-template-columns: 1fr;
+  }
+  .resource-filter-bar {
+    gap: 6px;
+  }
+}
+
+/* ============================================================
+   RESOURCE FILTER COUNT BADGE
+   ============================================================ */
+.resource-filter-count {
+  display: inline-block;
+  font-size: 11px;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0 6px;
+  margin-left: 4px;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+.resource-filter-btn.active .resource-filter-count {
+  background: rgba(0, 255, 136, 0.15);
+  border-color: var(--accent-dim);
+  color: var(--accent);
+}
+
+/* ============================================================
+   PROGRESS COMPLETE BANNER
+   ============================================================ */
+.progress-complete-banner {
+  margin-top: 14px;
+  padding: 12px 16px;
+  background: rgba(0, 255, 136, 0.08);
+  border: 1px solid var(--accent-dim);
+  border-radius: var(--radius);
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 500;
+  text-align: center;
+  animation: fadeIn 0.4s ease;
+}
+
+/* ============================================================
+   QUIZ TIMER BAR
+   ============================================================ */
+.quiz-timer-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 10px 16px;
+  margin-bottom: 20px;
+  font-size: 14px;
+  color: var(--text-muted);
+  transition: border-color 0.3s, background 0.3s;
+}
+
+.quiz-timer-icon {
+  font-size: 16px;
+}
+
+.quiz-timer-display {
+  font-family: var(--font-mono);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--info);
+  letter-spacing: 1px;
+  min-width: 42px;
+}
+
+.quiz-timer-bar.quiz-timer-warning {
+  border-color: rgba(255, 179, 71, 0.5);
+  background: rgba(255, 179, 71, 0.05);
+}
+
+.quiz-timer-bar.quiz-timer-warning .quiz-timer-display {
+  color: var(--warning);
+}
+
+.quiz-timer-bar.quiz-timer-danger {
+  border-color: rgba(255, 85, 85, 0.6);
+  background: rgba(255, 85, 85, 0.07);
+}
+
+.quiz-timer-bar.quiz-timer-danger .quiz-timer-display {
+  color: var(--danger);
+  animation: timerPulse 0.5s ease infinite alternate;
+}
+
+@keyframes timerPulse {
+  from { opacity: 1; }
+  to   { opacity: 0.5; }
+}
+
+/* ============================================================
+   QUIZ EXPLANATION (shown post-submit)
+   ============================================================ */
+.quiz-explanation {
+  margin-top: 14px;
+  padding: 10px 14px;
+  background: rgba(79, 195, 247, 0.06);
+  border-left: 3px solid var(--info);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  font-size: 13px;
+  color: var(--text-muted);
+  line-height: 1.55;
+  animation: fadeIn 0.3s ease;
+}
+
+.quiz-explanation-label {
+  font-weight: 600;
+  color: var(--info);
+  margin-right: 4px;
+}
+
+/* ============================================================
+   QUIZ RESULT BAR TRACK
+   ============================================================ */
+.quiz-result-bar-track {
+  margin: 12px auto 20px;
+  max-width: 320px;
+}
+
+/* ============================================================
+   FADE-IN ANIMATION
+   ============================================================ */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+.site-footer {
+  margin-top: 48px;
+  border-top: 1px solid var(--border);
+  padding: 16px 24px;
+  text-align: center;
+  font-size: 12px;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+}
+
+.site-footer a {
+  color: var(--text-muted);
+}
+
+.site-footer a:hover {
+  color: var(--accent);
+}
